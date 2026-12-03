@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxisProxy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: #000000;
+      color: #f5f5f5;
+      font-family: "Roboto Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding: 2rem;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 4.75rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 22ch;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    footer {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 0.75rem;
+    }
+
+    .link-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .arrow {
+      width: 28px;
+      height: 20px;
+      color: #555555;
+      flex-shrink: 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .arrow-left {
+      animation: nudge-right 2.2s ease-in-out infinite;
+    }
+
+    .arrow-right {
+      animation: nudge-left 2.2s ease-in-out infinite;
+    }
+
+    .link-wrap:hover .arrow {
+      color: #aaaaaa;
+    }
+
+    @keyframes nudge-right {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    @keyframes nudge-left {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-4px); }
+    }
+
+    a {
+      color: #888888;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>shhh... let's not leak our hard work</h1>
+  </main>
+  <footer>
+    <div class="link-wrap">
+      <svg class="arrow arrow-left" viewBox="0 0 32 20" fill="none" aria-hidden="true">
+        <path d="M2 5C10 4 17 9 28 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M23 7L29 11.2L22.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <a href="https://github.com/AxisProxy/Axis" target="_blank" rel="noopener noreferrer">check this out</a>
+      <svg class="arrow arrow-right" viewBox="0 0 32 20" fill="none" aria-hidden="true">
+        <path d="M30 5C22 4 15 9 4 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M9 7L3 11.2L9.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </footer>
+</body>
+</html>
