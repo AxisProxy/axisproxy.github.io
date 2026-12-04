@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="teal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis Docs — Guide, Extension Scripts &amp; Windows FAQ</title>
+  <link rel="icon" type="image/svg+xml" href="assets/axis-icon.svg" />
+  <meta name="description" content="Official documentation for Axis: Quick Start, System Proxy vs TUN mode, AxisService, Clash Verge compatible QuickJS scripts, CLI flags, and Windows troubleshooting." />
+  <meta name="theme-color" content="#0e1415" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --md-spring-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+      --md-spring-effects: cubic-bezier(0.34, 0.80, 0.34, 1);
+      --md-radius-sm: 12px;
+      --md-radius-md: 16px;
+      --md-radius-lg: 24px;
+      --md-radius-xl: 32px;
+      --md-radius-full: 9999px;
+    }
+
+    html[data-theme="dark"] {
+      --md-surface: #0e1415;
+      --md-surface-low: #171d1e;
+      --md-surface-container: #1b2122;
+      --md-surface-high: #252b2c;
+      --md-surface-highest: #303637;
+      --md-on-surface: #dee3e5;
+      --md-on-surface-variant: #bec8c9;
+      --md-outline: #899394;
+      --md-outline-variant: #3f484a;
+      --md-primary: #80d4d8;
+      --md-on-primary: #003739;
+      --md-primary-container: #004f52;
+      --md-on-primary-container: #9cf0f4;
+      --md-secondary-container: #334b4d;
+      --md-on-secondary-container: #cce8e9;
+      --md-tertiary-container: #374767;
+      --md-on-tertiary-container: #d7e2ff;
+      --md-code-bg: #111617;
+      --md-warn-bg: rgba(255, 183, 77, 0.10);
+      --md-warn-border: rgba(255, 183, 77, 0.35);
+      --md-warn-text: #ffcc80;
+    }
+
+    html[data-theme="light"] {
+      --md-surface: #f5fafb;
+      --md-surface-low: #eff5f6;
+      --md-surface-container: #e9eff0;
+      --md-surface-high: #e3e9ea;
+      --md-surface-highest: #dde4e5;
+      --md-on-surface: #171d1e;
+      --md-on-surface-variant: #3f484a;
+      --md-outline: #6f797a;
+      --md-outline-variant: #bec8c9;
+      --md-primary: #00696d;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #9cf0f4;
+      --md-on-primary-container: #002021;
+      --md-secondary-container: #cce8e9;
+      --md-on-secondary-container: #051f21;
+      --md-tertiary-container: #d7e2ff;
+      --md-on-tertiary-container: #0d1c36;
+      --md-code-bg: #e5eced;
+      --md-warn-bg: rgba(230, 81, 0, 0.08);
+      --md-warn-border: rgba(230, 81, 0, 0.30);
+      --md-warn-text: #b23c00;
+    }
+
+    html[data-theme="dark"][data-accent="blue"] {
+      --md-primary: #9ecaff;
+      --md-on-primary: #003258;
+      --md-primary-container: #00497d;
+      --md-on-primary-container: #d1e4ff;
+      --md-secondary-container: #38495c;
+      --md-on-secondary-container: #d4e4f7;
+    }
+    html[data-theme="light"][data-accent="blue"] {
+      --md-primary: #0061a4;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #d1e4ff;
+      --md-on-primary-container: #001d36;
+      --md-secondary-container: #d7e3f7;
+      --md-on-secondary-container: #101c2b;
+    }
+
+    html[data-theme="dark"][data-accent="indigo"] {
+      --md-primary: #c8bfff;
+      --md-on-primary: #2e2076;
+      --md-primary-container: #45398e;
+      --md-on-primary-container: #e5deff;
+      --md-secondary-container: #45435b;
+      --md-on-secondary-container: #e3e0f9;
+    }
+    html[data-theme="light"][data-accent="indigo"] {
+      --md-primary: #5d52a8;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #e5deff;
+      --md-on-primary-container: #190962;
+      --md-secondary-container: #e3e0f9;
+      --md-on-secondary-container: #1a182d;
+    }
+
+    html[data-theme="dark"][data-accent="rose"] {
+      --md-primary: #ffb1c4;
+      --md-on-primary: #5e112b;
+      --md-primary-container: #7c2942;
+      --md-on-primary-container: #ffd9e1;
+      --md-secondary-container: #5c3f47;
+      --md-on-secondary-container: #ffd9e1;
+    }
+    html[data-theme="light"][data-accent="rose"] {
+      --md-primary: #984059;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #ffd9e1;
+      --md-on-primary-container: #3e0018;
+      --md-secondary-container: #ffd9e1;
+      --md-on-secondary-container: #2b151c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Roboto Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--md-spring-effects), color 0.35s var(--md-spring-effects);
+    }
+
+    code, pre {
+      font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .cookie-bg {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      color: var(--md-primary);
+      transition: color 0.4s var(--md-spring-effects);
+    }
+
+    .cookie-top-left {
+      top: -160px;
+      left: -140px;
+      width: 520px;
+      height: 520px;
+      animation: floatSlow 26s ease-in-out infinite alternate;
+    }
+
+    .cookie-bottom-right {
+      bottom: -200px;
+      right: -160px;
+      width: 580px;
+      height: 580px;
+      animation: floatSlow 32s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(22deg) scale(1.06); }
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 16px;
+      margin-bottom: 36px;
+      background: color-mix(in srgb, var(--md-surface-low) 84%, transparent);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-full);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--md-on-surface);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--md-spring-spatial), border-radius 0.35s var(--md-spring-effects);
+    }
+
+    .brand-badge img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .brand:hover .brand-badge {
+      transform: rotate(-8deg) scale(1.06);
+      border-radius: 50%;
+    }
+
+    .top-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--md-surface-container);
+      border-radius: var(--md-radius-full);
+    }
+
+    .top-tab {
+      text-decoration: none;
+      color: var(--md-on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--md-radius-full);
+      transition: background 0.2s var(--md-spring-effects), color 0.2s var(--md-spring-effects);
+    }
+
+    .top-tab:hover {
+      color: var(--md-on-surface);
+    }
+
+    .top-tab.active {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      background: var(--md-surface-container);
+      border-radius: var(--md-radius-full);
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--md-spring-spatial), border-color 0.2s ease;
+    }
+
+    .swatch:hover { transform: scale(1.18); }
+    .swatch.active {
+      border-color: var(--md-on-surface);
+      transform: scale(1.15);
+    }
+
+    .seg-group {
+      display: flex;
+      background: var(--md-surface-container);
+      padding: 3px;
+      border-radius: var(--md-radius-full);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--md-radius-full);
+      cursor: pointer;
+      transition: background 0.2s var(--md-spring-effects), color 0.2s var(--md-spring-effects);
+    }
+
+    .seg-btn.active {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container);
+      color: var(--md-on-surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.3s var(--md-spring-spatial), background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--md-surface-high);
+      transform: scale(1.06);
+    }
+
+    /* Docs Layout */
+    .docs-header {
+      margin-bottom: 28px;
+    }
+
+    .docs-header h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 850;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .docs-header p {
+      color: var(--md-on-surface-variant);
+      font-size: 1.05rem;
+      max-width: 68ch;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .docs-sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--md-outline);
+      padding: 6px 12px 4px;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-on-surface-variant);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--md-radius-md);
+      transition: background 0.2s var(--md-spring-effects), color 0.2s var(--md-spring-effects);
+    }
+
+    .side-link:hover {
+      background: var(--md-surface-container);
+      color: var(--md-on-surface);
+    }
+
+    .side-link.active {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .docs-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .doc-card {
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-xl);
+      padding: 28px 30px;
+      scroll-margin-top: 88px;
+    }
+
+    .doc-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .doc-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .doc-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-card h3 {
+      font-size: 1.05rem;
+      font-weight: 750;
+      margin: 20px 0 8px;
+      color: var(--md-on-surface);
+    }
+
+    .doc-card p {
+      color: var(--md-on-surface-variant);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .doc-card ul, .doc-card ol {
+      color: var(--md-on-surface-variant);
+      font-size: 0.94rem;
+      padding-left: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .doc-card li strong {
+      color: var(--md-on-surface);
+    }
+
+    .doc-card a {
+      color: var(--md-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .doc-card a:hover {
+      text-decoration: underline;
+    }
+
+    .inline-code {
+      background: var(--md-surface-high);
+      color: var(--md-on-surface);
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 0.84em;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--md-radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container);
+      color: var(--md-on-surface-variant);
+    }
+
+    .callout.warn {
+      background: var(--md-warn-bg);
+      border-color: var(--md-warn-border);
+      color: var(--md-warn-text);
+    }
+
+    .callout strong {
+      color: inherit;
+    }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      margin: 14px 0;
+      background: var(--md-code-bg);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-md);
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--md-on-surface-variant);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--md-radius-full);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--md-surface-high);
+    }
+
+    .code-wrap pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--md-on-surface);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
+
+    th {
+      background: var(--md-surface-container);
+      font-weight: 700;
+      color: var(--md-on-surface);
+    }
+
+    td {
+      color: var(--md-on-surface-variant);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    .footer-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 36px;
+      padding: 18px 24px;
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-radius-full);
+      font-size: 0.88rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--md-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+      .docs-sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .sidebar-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-bar {
+        border-radius: var(--md-radius-lg);
+        flex-wrap: wrap;
+      }
+      .doc-card {
+        padding: 22px 18px;
+        border-radius: var(--md-radius-lg);
+      }
+      .footer-pill {
+        border-radius: var(--md-radius-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="cookie-bg cookie-top-left" viewBox="0 0 200 200" aria-hidden="true">
+    <path fill="currentColor" d="M188,100 C188,113 173,121 169,133 C165,145 174,159 164,168 C154,177 139,169 127,174 C116,179 112,194 99,194 C86,194 82,179 71,174 C59,169 44,177 34,168 C24,159 33,145 29,133 C25,121 10,113 10,100 C10,87 25,79 29,67 C33,55 24,41 34,32 C44,23 59,31 71,26 C82,21 86,6 99,6 C112,6 116,21 127,26 C139,31 154,23 164,32 C174,41 165,55 169,67 C173,79 188,87 188,100 Z"/>
+  </svg>
+  <svg class="cookie-bg cookie-bottom-right" viewBox="0 0 200 200" aria-hidden="true">
+    <path fill="currentColor" d="M188,100 C188,113 173,121 169,133 C165,145 174,159 164,168 C154,177 139,169 127,174 C116,179 112,194 99,194 C86,194 82,179 71,174 C59,169 44,177 34,168 C24,159 33,145 29,133 C25,121 10,113 10,100 C10,87 25,79 29,67 C33,55 24,41 34,32 C44,23 59,31 71,26 C82,21 86,6 99,6 C112,6 116,21 127,26 C139,31 154,23 164,32 C174,41 165,55 169,67 C173,79 188,87 188,100 Z"/>
+  </svg>
+
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <span class="brand-badge">
+            <img src="assets/axis-icon.svg" alt="Axis Icon" />
+          </span>
+          <span class="brand-name">Axis</span>
+        </a>
+
+        <nav class="top-tabs" aria-label="Primary navigation">
+          <a class="top-tab" href="index.html" data-i18n="navHome">Home</a>
+          <a class="top-tab active" href="docs.html" data-i18n="navDocs">Docs</a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <div class="swatch-row" aria-label="Accent color">
+          <button class="swatch active" data-accent-pick="teal" style="background:#00897B" title="Teal"></button>
+          <button class="swatch" data-accent-pick="blue" style="background:#1E88E5" title="Blue"></button>
+          <button class="swatch" data-accent-pick="indigo" style="background:#5E35B1" title="Indigo"></button>
+          <button class="swatch" data-accent-pick="rose" style="background:#D81B60" title="Rose"></button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Language">
+          <button class="seg-btn active" data-lang="en">EN</button>
+          <button class="seg-btn" data-lang="ru">RU</button>
+          <button class="seg-btn" data-lang="zh">中文</button>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"></svg>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/AxisProxy/Axis" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.82.58A12 12 0 0 0 12 .3z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="docs-header">
+      <h1 data-i18n="docsTitle">Axis Documentation</h1>
+      <p data-i18n="docsSub">Everything you need to set up Axis on Windows: proxy modes, AxisService, Clash Verge compatible QuickJS scripts, CLI flags, and troubleshooting.</p>
+    </div>
+
+    <div class="docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation sections">
+        <div class="sidebar-label" data-i18n="sidebarGuide">Guide</div>
+        <a class="side-link active" href="#quickstart" data-i18n="navQuickstart">Quick Start</a>
+        <a class="side-link" href="#modes" data-i18n="navModes">Proxy Modes &amp; TUN</a>
+        <a class="side-link" href="#scripts" data-i18n="navScripts">Extension Scripts</a>
+        <a class="side-link" href="#bypass" data-i18n="navBypass">Bypass &amp; Rules</a>
+        <a class="side-link" href="#flags" data-i18n="navFlags">Portable &amp; CLI Flags</a>
+        <div class="sidebar-label" data-i18n="sidebarFaq">Windows FAQ</div>
+        <a class="side-link" href="#troubleshooting" data-i18n="navFaq">Troubleshooting</a>
+      </aside>
+
+      <main class="docs-content">
+        <!-- Quick Start -->
+        <section class="doc-card" id="quickstart">
+          <div class="doc-card-head">
+            <div class="doc-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </div>
+            <h2 data-i18n="qsHeading">Quick Start &amp; Requirements</h2>
+          </div>
+          <p data-i18n="qsIntro">Axis runs natively on Windows 10 x64 (build 10240 / 1507 or newer) and Windows 11. PerMonitorV2 DPI scaling is supported on Windows 10 1703+, and immersive dark title bars work on Windows 10 20H1 (19041+).</p>
+          <ol>
+            <li data-i18n="qsStep1">Download the latest Windows .zip archive from GitHub Releases and extract it into any writable folder.</li>
+            <li data-i18n="qsStep2">Run Axis.exe. In the First-Run Wizard, paste a subscription URL or import a local Clash / Mihomo YAML profile.</li>
+            <li data-i18n="qsStep3">Pick a proxy mode (System Proxy, Local Proxy, or TUN) and click Connect on the Home screen.</li>
+          </ol>
+          <div class="callout" data-i18n="qsNote">
+            <strong>Tip:</strong> By default, Axis stores profiles and settings in <span class="inline-code">%LOCALAPPDATA%\Axis</span>. Use <span class="inline-code">-portable</span> to keep everything next to the executable.
+          </div>
+        </section>
+
+        <!-- Proxy Modes & AxisService -->
+        <section class="doc-card" id="modes">
+          <div class="doc-card-head">
+            <div class="doc-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            </div>
+            <h2 data-i18n="modesHeading">Proxy Modes &amp; AxisService</h2>
+          </div>
+          <p data-i18n="modesIntro">The proxy mode defines how Windows applications send their traffic to the Mihomo core.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thMode">Mode</th>
+                  <th data-i18n="thHow">How it works</th>
+                  <th data-i18n="thBestFor">Best for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-i18n="modeSysTitle">System Proxy</strong></td>
+                  <td data-i18n="modeSysDesc">Sets Windows system proxy settings automatically without admin rights.</td>
+                  <td data-i18n="modeSysUse">Browsers and standard desktop apps.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="modeLocalTitle">Local Proxy</strong></td>
+                  <td data-i18n="modeLocalDesc">Opens local HTTP/SOCKS ports without modifying Windows settings.</td>
+                  <td data-i18n="modeLocalUse">CLI tools, browsers with SwitchyOmega, or manual proxy apps.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="modeTunTitle">TUN Mode</strong></td>
+                  <td data-i18n="modeTunDesc">Creates a virtual network adapter and routes all system traffic via Mihomo.</td>
+                  <td data-i18n="modeTunUse">Games, terminals, UWP apps, and software that ignores System Proxy.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 data-i18n="svcTitle">Installing &amp; removing AxisService</h3>
+          <p data-i18n="svcDesc">TUN mode requires elevated privileges. Axis ships a lightweight native Windows service (AxisService, communicating over \\.\pipe\axis_service). Install it once via UAC from Axis Settings so TUN starts silently without repeated prompts.</p>
+        </section>
+
+        <!-- Extension Scripts -->
+        <section class="doc-card" id="scripts">
+          <div class="doc-card-head">
+            <div class="doc-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+            </div>
+            <h2 data-i18n="scriptsHeading">Profile Extension Scripts (QuickJS)</h2>
+          </div>
+          <p data-i18n="scriptsIntro">Axis supports Clash Verge Rev compatible JavaScript extension scripts powered by QuickJS. Define a main(config, profileName) function to modify any parsed YAML profile before Mihomo loads it.</p>
+
+          <h3 data-i18n="scriptsEx1Title">Prepend custom routing rules</h3>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>JavaScript · Prepend rules</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>const prependRule = [
+  "DOMAIN-SUFFIX,local.dev,DIRECT",
+  "DOMAIN-SUFFIX,openai.com,Proxy"
+];
+
+function main(config, profileName) {
+  const oldRules = config.rules || [];
+  config.rules = prependRule.concat(oldRules);
+  return config;
+}</code></pre>
+          </div>
+
+          <h3 data-i18n="scriptsEx2Title">Target a specific profile by name</h3>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>JavaScript · Conditional by profileName</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>function main(config, profileName) {
+  if (profileName === "Work") {
+    config.rules = ["IP-CIDR,10.0.0.0/8,DIRECT,no-resolve", ...(config.rules || [])];
+  }
+  return config;
+}</code></pre>
+          </div>
+
+          <div class="callout warn" data-i18n="scriptsSandbox">
+            <strong>Sandbox note:</strong> Scripts run inside an isolated QuickJS runtime with standard JS built-ins (Object, Array, Map, RegExp, JSON, Math, Date). File system and network I/O APIs are disabled.
+          </div>
+        </section>
+
+        <!-- Bypass & Custom Rules -->
+        <section class="doc-card" id="bypass">
+          <div class="doc-card-head">
+            <div class="doc-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <h2 data-i18n="bypassHeading">Bypass &amp; Custom Rules</h2>
+          </div>
+          <p data-i18n="bypassIntro">You can bypass the proxy for local networks, corporate subnets, or specific domains using Mihomo routing rules or System Proxy bypass lists.</p>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>YAML · Direct bypass rules</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>rules:
+  - IP-CIDR,10.11.12.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,local,DIRECT</code></pre>
+          </div>
+          <p>
+            <span data-i18n="bypassMore">For full rule syntax (DOMAIN-KEYWORD, GEOIP, GEOSITE, PROCESS-NAME), see the</span>
+            <a href="https://wiki.metacubex.one/config/rules/" target="_blank" rel="noopener noreferrer">Mihomo Rules Wiki</a>.
+          </p>
+        </section>
+
+        <!-- Portable & CLI Flags -->
+        <section class="doc-card" id="flags">
+          <div class="doc-card-head">
+            <div class="doc-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zm-10-1h6v-2h-6v2zM7.5 17l4-4-4-4-1.4 1.4L8.7 13l-2.6 2.6L7.5 17z"/></svg>
+            </div>
+            <h2 data-i18n="flagsHeading">Portable Mode &amp; CLI Flags</h2>
+          </div>
+          <ul>
+            <li data-i18n="flagPortable"><strong>-portable / --portable</strong> — stores all profiles, settings, and logs in a <span class="inline-code">data_config</span> folder next to <span class="inline-code">Axis.exe</span> instead of <span class="inline-code">%LOCALAPPDATA%\Axis</span>.</li>
+            <li data-i18n="flagMinimized"><strong>-minimized</strong> — launches Axis directly minimized into the Windows system tray.</li>
+          </ul>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>PowerShell / Shortcut</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>.\Axis.exe -portable -minimized</code></pre>
+          </div>
+        </section>
+
+        <!-- Troubleshooting / Windows FAQ -->
+        <section class="doc-card" id="troubleshooting">
+          <div class="doc-card-head">
+            <div class="doc-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            </div>
+            <h2 data-i18n="faqHeading">Windows Troubleshooting</h2>
+          </div>
+
+          <h3 data-i18n="tr1Title">No internet after closing Axis</h3>
+          <p data-i18n="tr1Desc">If Windows experienced a crash or power loss while System Proxy was active, the OS proxy toggle may remain enabled. Open Windows Settings → Network &amp; Internet → Proxy → Manual proxy setup and turn off "Use a proxy server".</p>
+
+          <h3 data-i18n="tr2Title">TUN mode fails or pages don't load in TUN</h3>
+          <ul>
+            <li data-i18n="tr2Item1">Ensure <strong>AxisService</strong> is installed and running in Axis Settings, or temporarily disable third-party antivirus/firewall interference on <span class="inline-code">mihomo.exe</span>.</li>
+            <li data-i18n="tr2Item2">Check for conflicting virtual adapters (e.g., VMware VMnet1/VMnet8) or enabled IPv4 forwarding on your primary adapter in an elevated PowerShell:</li>
+          </ul>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>PowerShell (Admin)</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>Get-NetIPInterface -AddressFamily IPv4 | Select-Object ifIndex, InterfaceAlias, Forwarding
+# If Forwarding is Enabled on your main adapter and breaks TUN:
+# Set-NetIPInterface -InterfaceIndex &lt;Index&gt; -AddressFamily IPv4 -Forwarding Disabled</code></pre>
+          </div>
+
+          <h3 data-i18n="tr3Title">Missing core / antivirus false positive</h3>
+          <p data-i18n="tr3Desc">Some security suites quarantine <span class="inline-code">mihomo.exe</span> or block <span class="inline-code">AxisService</span>. Restore the file from quarantine and add the Axis folder to your exclusions.</p>
+
+          <h3 data-i18n="tr4Title">Complete uninstall</h3>
+          <p data-i18n="tr4Desc">Uninstall AxisService from Axis Settings (or run <span class="inline-code">sc stop AxisService &amp;&amp; sc delete AxisService</span> as Administrator), then delete the Axis folder and <span class="inline-code">%LOCALAPPDATA%\Axis</span>.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer-pill">
+      <span>AxisProxy · Open-source under GPL</span>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="https://github.com/AxisProxy/Axis" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/AxisProxy/Axis/releases" target="_blank" rel="noopener noreferrer" data-i18n="releasesLink">Releases</a>
+        <a href="https://github.com/AxisProxy/Axis/issues" target="_blank" rel="noopener noreferrer" data-i18n="issuesLink">Issues &amp; PRs</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        navHome: 'Home',
+        navDocs: 'Docs',
+        docsTitle: 'Axis Documentation',
+        docsSub: 'Everything you need to set up Axis on Windows: proxy modes, AxisService, Clash Verge compatible QuickJS scripts, CLI flags, and troubleshooting.',
+        sidebarGuide: 'Guide',
+        sidebarFaq: 'Windows FAQ',
+        navQuickstart: 'Quick Start',
+        navModes: 'Proxy Modes & TUN',
+        navScripts: 'Extension Scripts',
+        navBypass: 'Bypass & Rules',
+        navFlags: 'Portable & CLI Flags',
+        navFaq: 'Troubleshooting',
+        qsHeading: 'Quick Start & Requirements',
+        qsIntro: 'Axis runs natively on Windows 10 x64 (build 10240 / 1507 or newer) and Windows 11. PerMonitorV2 DPI scaling is supported on Windows 10 1703+, and immersive dark title bars work on Windows 10 20H1 (19041+).',
+        qsStep1: 'Download the latest Windows .zip archive from GitHub Releases and extract it into any writable folder.',
+        qsStep2: 'Run Axis.exe. In the First-Run Wizard, paste a subscription URL or import a local Clash / Mihomo YAML profile.',
+        qsStep3: 'Pick a proxy mode (System Proxy, Local Proxy, or TUN) and click Connect on the Home screen.',
+        qsNote: 'Tip: By default, Axis stores profiles and settings in %LOCALAPPDATA%\\Axis. Use -portable to keep everything next to the executable.',
+        modesHeading: 'Proxy Modes & AxisService',
+        modesIntro: 'The proxy mode defines how Windows applications send their traffic to the Mihomo core.',
+        thMode: 'Mode',
+        thHow: 'How it works',
+        thBestFor: 'Best for',
+        modeSysTitle: 'System Proxy',
+        modeSysDesc: 'Sets Windows system proxy settings automatically without admin rights.',
+        modeSysUse: 'Browsers and standard desktop apps.',
+        modeLocalTitle: 'Local Proxy',
+        modeLocalDesc: 'Opens local HTTP/SOCKS ports without modifying Windows settings.',
+        modeLocalUse: 'CLI tools, browsers with SwitchyOmega, or manual proxy apps.',
+        modeTunTitle: 'TUN Mode',
+        modeTunDesc: 'Creates a virtual network adapter and routes all system traffic via Mihomo.',
+        modeTunUse: 'Games, terminals, UWP apps, and software that ignores System Proxy.',
+        svcTitle: 'Installing & removing AxisService',
+        svcDesc: 'TUN mode requires elevated privileges. Axis ships a lightweight native Windows service (AxisService, communicating over \\\\.\\pipe\\axis_service). Install it once via UAC from Axis Settings so TUN starts silently without repeated prompts.',
+        scriptsHeading: 'Profile Extension Scripts (QuickJS)',
+        scriptsIntro: 'Axis supports Clash Verge Rev compatible JavaScript extension scripts powered by QuickJS. Define a main(config, profileName) function to modify any parsed YAML profile before Mihomo loads it.',
+        scriptsEx1Title: 'Prepend custom routing rules',
+        scriptsEx2Title: 'Target a specific profile by name',
+        scriptsSandbox: 'Sandbox note: Scripts run inside an isolated QuickJS runtime with standard JS built-ins (Object, Array, Map, RegExp, JSON, Math, Date). File system and network I/O APIs are disabled.',
+        bypassHeading: 'Bypass & Custom Rules',
+        bypassIntro: 'You can bypass the proxy for local networks, corporate subnets, or specific domains using Mihomo routing rules or System Proxy bypass lists.',
+        bypassMore: 'For full rule syntax (DOMAIN-KEYWORD, GEOIP, GEOSITE, PROCESS-NAME), see the',
+        flagsHeading: 'Portable Mode & CLI Flags',
+        flagPortable: '-portable / --portable — stores all profiles, settings, and logs in a data_config folder next to Axis.exe instead of %LOCALAPPDATA%\\Axis.',
+        flagMinimized: '-minimized — launches Axis directly minimized into the Windows system tray.',
+        faqHeading: 'Windows Troubleshooting',
+        tr1Title: 'No internet after closing Axis',
+        tr1Desc: 'If Windows experienced a crash or power loss while System Proxy was active, the OS proxy toggle may remain enabled. Open Windows Settings → Network & Internet → Proxy → Manual proxy setup and turn off "Use a proxy server".',
+        tr2Title: 'TUN mode fails or pages don\'t load in TUN',
+        tr2Item1: 'Ensure AxisService is installed and running in Axis Settings, or temporarily disable third-party antivirus/firewall interference on mihomo.exe.',
+        tr2Item2: 'Check for conflicting virtual adapters (e.g., VMware VMnet1/VMnet8) or enabled IPv4 forwarding on your primary adapter in an elevated PowerShell:',
+        tr3Title: 'Missing core / antivirus false positive',
+        tr3Desc: 'Some security suites quarantine mihomo.exe or block AxisService. Restore the file from quarantine and add the Axis folder to your exclusions.',
+        tr4Title: 'Complete uninstall',
+        tr4Desc: 'Uninstall AxisService from Axis Settings (or run sc stop AxisService && sc delete AxisService as Administrator), then delete the Axis folder and %LOCALAPPDATA%\\Axis.',
+        releasesLink: 'Releases',
+        issuesLink: 'Issues & PRs'
+      },
+      ru: {
+        navHome: 'Главная',
+        navDocs: 'Документация',
+        docsTitle: 'Документация Axis',
+        docsSub: 'Всё, что нужно для настройки Axis на Windows: режимы прокси, AxisService, скрипты расширения (QuickJS), флаги запуска и решение проблем.',
+        sidebarGuide: 'Руководство',
+        sidebarFaq: 'FAQ для Windows',
+        navQuickstart: 'Быстрый старт',
+        navModes: 'Режимы и TUN',
+        navScripts: 'Скрипты расширения',
+        navBypass: 'Исключения и правила',
+        navFlags: 'Portable и флаги',
+        navFaq: 'Решение проблем',
+        qsHeading: 'Быстрый старт и требования',
+        qsIntro: 'Axis работает на Windows 10 x64 (сборка 10240 / 1507 и выше) и Windows 11. Масштабирование PerMonitorV2 поддерживается с Windows 10 1703+, а тёмный заголовок окна — с Windows 10 20H1 (19041+).',
+        qsStep1: 'Скачайте последний .zip-архив для Windows с GitHub Releases и распакуйте его в любую папку.',
+        qsStep2: 'Запустите Axis.exe. В мастере первого запуска вставьте ссылку на подписку или импортируйте локальный YAML-файл Clash / Mihomo.',
+        qsStep3: 'Выберите режим (Системный прокси, Локальный прокси или TUN) и нажмите «Подключить» на главном экране.',
+        qsNote: 'Совет: по умолчанию Axis хранит профили и настройки в %LOCALAPPDATA%\\Axis. Запускайте с флагом -portable, чтобы хранить данные рядом с exe.',
+        modesHeading: 'Режимы прокси и AxisService',
+        modesIntro: 'Режим прокси определяет, как программы в Windows отправляют трафик в ядро Mihomo.',
+        thMode: 'Режим',
+        thHow: 'Как работает',
+        thBestFor: 'Для чего подходит',
+        modeSysTitle: 'Системный прокси',
+        modeSysDesc: 'Автоматически настраивает системный прокси Windows без прав администратора.',
+        modeSysUse: 'Браузеры и большинство обычных десктопных программ.',
+        modeLocalTitle: 'Локальный прокси',
+        modeLocalDesc: 'Открывает локальные HTTP/SOCKS-порты, не трогая настройки Windows.',
+        modeLocalUse: 'Консольные утилиты, браузерные расширения или ручная настройка.',
+        modeTunTitle: 'Режим TUN',
+        modeTunDesc: 'Создаёт виртуальный сетевой адаптер и перехватывает весь трафик системы через Mihomo.',
+        modeTunUse: 'Игры, терминалы, UWP-приложения и программы, игнорирующие системный прокси.',
+        svcTitle: 'Установка и удаление AxisService',
+        svcDesc: 'Для TUN-режима нужны повышенные права. Axis включает лёгкую нативную службу Windows (AxisService, обмен через \\\\.\\pipe\\axis_service). Установите её один раз через UAC в настройках Axis — после этого TUN запускается тихо без повторных запросов.',
+        scriptsHeading: 'Скрипты расширения профиля (QuickJS)',
+        scriptsIntro: 'Axis поддерживает JavaScript-скрипты в стиле Clash Verge Rev на движке QuickJS. Опишите функцию main(config, profileName), чтобы изменять конфигурацию профиля перед запуском ядра Mihomo.',
+        scriptsEx1Title: 'Добавить свои правила в начало списка',
+        scriptsEx2Title: 'Применить изменения только к конкретному профилю',
+        scriptsSandbox: 'Ограничения песочницы: скрипты выполняются в изолированном QuickJS со стандартными объектами JS (Object, Array, Map, RegExp, JSON, Math, Date). Доступ к файлам и сети отключён.',
+        bypassHeading: 'Исключения и свои правила',
+        bypassIntro: 'Вы можете пускать локальные сети, корпоративные подсети или отдельные домены напрямую через правила Mihomo или список обхода системного прокси.',
+        bypassMore: 'Полный синтаксис правил (DOMAIN-KEYWORD, GEOIP, GEOSITE, PROCESS-NAME) описан в',
+        flagsHeading: 'Портативный режим и флаги запуска',
+        flagPortable: '-portable / --portable — сохраняет профили, настройки и логи в папку data_config рядом с Axis.exe вместо %LOCALAPPDATA%\\Axis.',
+        flagMinimized: '-minimized — запускает Axis сразу свёрнутым в системный трей Windows.',
+        faqHeading: 'Решение проблем на Windows',
+        tr1Title: 'После закрытия Axis пропал интернет',
+        tr1Desc: 'Если Windows аварийно перезагрузилась при активном системном прокси, переключатель прокси мог остаться включённым. Откройте Параметры Windows → Сеть и Интернет → Прокси → Настройка прокси вручную и отключите «Использовать прокси-сервер».',
+        tr2Title: 'Не работает TUN или не открываются сайты в TUN',
+        tr2Item1: 'Убедитесь, что служба AxisService установлена и запущена в настройках Axis, а антивирус/фаервол не блокирует mihomo.exe.',
+        tr2Item2: 'Проверьте, нет ли конфликтующих виртуальных адаптеров (например, VMware VMnet1/VMnet8) или включённого IPv4 Forwarding на основном адаптере в PowerShell от имени администратора:',
+        tr3Title: 'Пропадает ядро / ложное срабатывание антивируса',
+        tr3Desc: 'Некоторые антивирусы отправляют mihomo.exe в карантин или блокируют AxisService. Восстановите файл из карантина и добавьте папку Axis в исключения.',
+        tr4Title: 'Полное удаление',
+        tr4Desc: 'Удалите AxisService в настройках Axis (либо выполните sc stop AxisService && sc delete AxisService от администратора), затем удалите папку программы и %LOCALAPPDATA%\\Axis.',
+        releasesLink: 'Релизы',
+        issuesLink: 'Issues и PR'
+      },
+      zh: {
+        navHome: '首页',
+        navDocs: '文档',
+        docsTitle: 'Axis 使用文档',
+        docsSub: '在 Windows 上配置与使用 Axis 的完整指南：代理模式、AxisService 服务、兼容 Clash Verge 的 QuickJS 脚本、启动参数与常见问题。',
+        sidebarGuide: '使用指南',
+        sidebarFaq: 'Windows 常见问题',
+        navQuickstart: '快速上手',
+        navModes: '代理模式与 TUN',
+        navScripts: '扩展脚本',
+        navBypass: '绕过与规则',
+        navFlags: '便携模式与参数',
+        navFaq: '故障排查',
+        qsHeading: '快速上手与系统要求',
+        qsIntro: 'Axis 原生支持 Windows 10 x64（Build 10240 / 1507 及以上）与 Windows 11。Windows 10 1703+ 支持 PerMonitorV2 高分屏缩放，Windows 10 20H1 (19041+) 支持沉浸式深色标题栏。',
+        qsStep1: '从 GitHub Releases 下载最新的 Windows .zip 压缩包并解压到任意目录。',
+        qsStep2: '运行 Axis.exe，在首次启动向导中粘贴订阅链接或导入本地 Clash / Mihomo YAML 配置。',
+        qsStep3: '选择代理模式（系统代理、本地代理或 TUN 模式），然后在首页点击“连接”。',
+        qsNote: '提示：默认情况下 Axis 将配置保存在 %LOCALAPPDATA%\\Axis。使用 -portable 参数可将所有数据保存在程序所在目录。',
+        modesHeading: '代理模式与 AxisService',
+        modesIntro: '代理模式决定了 Windows 应用的网络流量如何进入 Mihomo 内核。',
+        thMode: '模式',
+        thHow: '工作原理',
+        thBestFor: '适用场景',
+        modeSysTitle: '系统代理',
+        modeSysDesc: '自动配置 Windows 系统代理，无需管理员权限。',
+        modeSysUse: '浏览器与绝大多数桌面应用。',
+        modeLocalTitle: '本地代理',
+        modeLocalDesc: '仅开放本地 HTTP/SOCKS 端口，不修改 Windows 系统设置。',
+        modeLocalUse: '命令行工具、浏览器扩展或手动指定代理的应用。',
+        modeTunTitle: 'TUN 模式',
+        modeTunDesc: '创建虚拟网卡并通过 Mihomo 接管全部系统流量。',
+        modeTunUse: '游戏、终端、UWP 应用及忽略系统代理的软件。',
+        svcTitle: '安装与卸载 AxisService',
+        svcDesc: 'TUN 模式需要管理员权限。Axis 内置轻量原生 Windows 服务（AxisService，通过 \\\\.\\pipe\\axis_service 通信）。在设置中通过 UAC 安装一次后，即可静默开启 TUN 模式。',
+        scriptsHeading: '配置扩展脚本 (QuickJS)',
+        scriptsIntro: 'Axis 支持兼容 Clash Verge Rev 的 JavaScript 扩展脚本（基于 QuickJS）。通过编写 main(config, profileName) 函数，可在 Mihomo 加载前修改配置。',
+        scriptsEx1Title: '前置添加自定义分流规则',
+        scriptsEx2Title: '仅针对指定配置名称生效',
+        scriptsSandbox: '沙箱说明：脚本在隔离的 QuickJS 环境中运行，支持标准 JS 对象（Object、Array、Map、RegExp、JSON、Math、Date），不支持文件或网络 IO。',
+        bypassHeading: '绕过与自定义规则',
+        bypassIntro: '你可以通过 Mihomo 路由规则或系统代理绕过列表，让局域网、内网网段或指定域名直连。',
+        bypassMore: '完整规则语法（DOMAIN-KEYWORD、GEOIP、GEOSITE、PROCESS-NAME）请参阅',
+        flagsHeading: '便携模式与启动参数',
+        flagPortable: '-portable / --portable — 将所有配置、订阅和日志保存在 Axis.exe 同级的 data_config 文件夹中，而非 %LOCALAPPDATA%\\Axis。',
+        flagMinimized: '-minimized — 启动时直接最小化到 Windows 系统托盘。',
+        faqHeading: 'Windows 故障排查',
+        tr1Title: '关闭 Axis 后无法上网',
+        tr1Desc: '若系统在开启系统代理期间意外断电或崩溃，系统代理开关可能未被清除。打开 Windows 设置 → 网络和 Internet → 代理 → 手动设置代理，关闭“使用代理服务器”。',
+        tr2Title: 'TUN 模式无法启动或网页打不开',
+        tr2Item1: '确认已在设置中安装并运行 AxisService，且安全软件未拦截 mihomo.exe。',
+        tr2Item2: '排查是否存在冲突的虚拟网卡（如 VMware VMnet1/VMnet8），或在管理员 PowerShell 中检查主网卡是否开启了 IPv4 转发：',
+        tr3Title: '找不到内核 / 杀毒软件误报',
+        tr3Desc: '部分安全软件可能会隔离 mihomo.exe 或拦截 AxisService。请从隔离区恢复文件并将 Axis 目录加入白名单。',
+        tr4Title: '彻底卸载',
+        tr4Desc: '在 Axis 设置中卸载 AxisService（或以管理员身份运行 sc stop AxisService && sc delete AxisService），随后删除程序目录和 %LOCALAPPDATA%\\Axis。',
+        releasesLink: '版本发布',
+        issuesLink: '反馈与 PR'
+      }
+    };
+
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function renderThemeIcon() {
+      const dark = html.getAttribute('data-theme') === 'dark';
+      themeIcon.innerHTML = dark
+        ? '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>'
+        : '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+    }
+
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      html.setAttribute('lang', lang);
+      localStorage.setItem('axis_lang', lang);
+    }
+
+    const savedTheme = localStorage.getItem('axis_theme') ||
+      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    html.setAttribute('data-theme', savedTheme);
+    renderThemeIcon();
+
+    const savedAccent = localStorage.getItem('axis_accent') || 'teal';
+    html.setAttribute('data-accent', savedAccent);
+    document.querySelectorAll('[data-accent-pick]').forEach((sw) => {
+      sw.classList.toggle('active', sw.getAttribute('data-accent-pick') === savedAccent);
+      sw.addEventListener('click', () => {
+        const acc = sw.getAttribute('data-accent-pick');
+        html.setAttribute('data-accent', acc);
+        localStorage.setItem('axis_accent', acc);
+        document.querySelectorAll('[data-accent-pick]').forEach((s) =>
+          s.classList.toggle('active', s === sw)
+        );
+      });
+    });
+
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('axis_theme', next);
+      renderThemeIcon();
+    });
+
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+    const savedLang = localStorage.getItem('axis_lang') ||
+      (navigator.language.startsWith('ru') ? 'ru' : (navigator.language.startsWith('zh') ? 'zh' : 'en'));
+    applyLang(savedLang);
+
+    // Copy buttons for code blocks
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.closest('.code-wrap').querySelector('pre').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = '✓';
+          setTimeout(() => { btn.textContent = orig; }, 1200);
+        }).catch(() => {});
+      });
+    });
+
+    // Active sidebar link on scroll
+    const sideLinks = document.querySelectorAll('.side-link');
+    const sections = Array.from(document.querySelectorAll('.doc-card'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          sideLinks.forEach((l) =>
+            l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id)
+          );
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
